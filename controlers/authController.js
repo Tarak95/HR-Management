@@ -41,7 +41,7 @@ let registrationController = async (req, res) => {
 let loginControler = async (req, res) => {
   let { email, password } = req.body;
 
-  const existingUser = await User.findOne({ email: email });
+  let existingUser = await User.findOne({ email: email });
 
   if (!existingUser) {
     return res.status(400).json({
@@ -50,32 +50,40 @@ let loginControler = async (req, res) => {
     });
   }
 
-
-    if (!existingUser.isLogin) {
+  if (existingUser.isLogin) {
     return res.status(400).json({
       succes: false,
       massage: "Please logout from another device",
     });
   }
 
-
   let pass = bcrypt.compareSync(password, existingUser.password);
-  if(pass){
-    existingUser.isLogin = true
-    existingUser.save()
-      res.status(200).json({
+  if (pass) {
+    existingUser.isLogin = true;
+    existingUser.save();
+    res.status(200).json({
       succes: true,
       massage: "login SuccesFull",
-  })}
-  else{
-      res.status(200).json({
+    });
+  } else {
+    res.status(200).json({
       succes: true,
       massage: "Invalid Credential",
-  })
-}
-}
+    });
+  }
+};
 
+let logOutControler = async (req, res) => {
+  let { id } = req.body;
 
+  let existingUser = await User.findOne({ _id: id });
 
+  existingUser.isLogin = false;
+  existingUser.save();
+  res.status(200).json({
+    succes: true,
+    massage: "logout Dan",
+  });
+};
 
-module.exports = { registrationController, loginControler };
+module.exports = { registrationController, loginControler, logOutControler };

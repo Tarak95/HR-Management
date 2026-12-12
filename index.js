@@ -1,7 +1,7 @@
 require('dotenv').config()
 const express = require ('express');
 const dbConnection = require('./config/dbConnection');
-const { registrationController, logoutControler, loginControler } = require('./controlers/authController');
+const { registrationController, loginControler, logOutControler } = require('./controlers/authController');
 const app = express();
 
 app.use(express.json());
@@ -11,6 +11,7 @@ dbConnection();
 
 app.post('/registration', registrationController )
 app.post('/login', loginControler )
+app.post('/logout', logOutControler )
 
 console.log(process.env.PORT)
 
