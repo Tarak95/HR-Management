@@ -87,3 +87,5 @@ let logOutControler = async (req, res) => {
 };
 
 module.exports = { registrationController, loginControler, logOutControler };
+
+// ll dite hobe
