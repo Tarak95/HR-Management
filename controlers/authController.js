@@ -2,6 +2,8 @@ const { model } = require("mongoose");
 const User = require("../models/userScema");
 const bcrypt = require("bcrypt");
 
+//=== REGISTRATION CONTROLER ===//
+
 let registrationController = async (req, res) => {
   const { username, email, password } = req.body;
 
@@ -38,6 +40,8 @@ let registrationController = async (req, res) => {
   }
 };
 
+//==== LOGIN CONTROLLER ====/
+
 let loginControler = async (req, res) => {
   let { email, password } = req.body;
 
@@ -67,11 +71,13 @@ let loginControler = async (req, res) => {
     });
   } else {
     res.status(200).json({
-      succes: true,
+      succes: false, 
       massage: "Invalid Credential",
     });
   }
 };
+
+//=== LOGOUT CONTROLLER ===//
 
 let logOutControler = async (req, res) => {
   let { id } = req.body;
