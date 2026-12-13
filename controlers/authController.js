@@ -2,7 +2,7 @@ const { model } = require("mongoose");
 const User = require("../models/userScema");
 const bcrypt = require("bcrypt");
 
-//=== REGISTRATION CONTROLER ===//
+//=== REGISTRATION CONTROLLER ===//
 
 let registrationController = async (req, res) => {
   const { username, email, password } = req.body;
